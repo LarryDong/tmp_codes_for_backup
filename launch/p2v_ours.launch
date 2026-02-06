@@ -1,0 +1,18 @@
+<launch>
+    <!-- Launch file for mid360 LiDAR -->
+
+    <arg name="rviz" default="true"/>
+    <arg name="debug" default="false"/>
+
+    <rosparam command="load" file="$(find p2v)/config/mid360_ours.yaml"/>
+
+    <group if="$(eval arg('debug') == False)">
+        <node pkg="p2v" type="p2v_node" name="p2v_node" output="screen"/>
+    </group>
+
+    <group if="$(arg rviz)">
+        <node launch-prefix="nice" pkg="rviz" type="rviz" name="rviz"
+              args="-d $(find p2v)/config/rviz_cfg/voxel_mapping.rviz"/>
+    </group>
+
+</launch>
